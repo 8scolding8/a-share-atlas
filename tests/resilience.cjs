@@ -270,6 +270,8 @@ async function checkLayers(p,route){
    }))
    assert.ok(snap.overflow<=1&&snap.chart>210,JSON.stringify(snap))
    assert.equal(snap.nav.length,5)
+   assert.equal(await p.locator('.fallback > #fallback-chart + #timeline').count(),1)
+   assert.equal(await p.locator('#fallback-chart h2').count(),1)
    assert.ok(snap.nav.every(([,w,exists])=>w>30&&exists))
    for(const el of ['.fallback h1','#fallback-chart svg','#nav'])assert.ok(await p.locator(el).isVisible())
    const paragraphs=await p.locator('.fallback p').all()

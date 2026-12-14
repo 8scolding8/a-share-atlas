@@ -15,7 +15,7 @@ const lines=[0,1,2,3,4].map(k=>{
 }).join('')
 const block=`<div id="fallback-chart"><div class="section-line"><h2>中证全指 · 近一年</h2><span>${date[a]} 至 ${date[b]}　${pct(ratio(wa[b],wa[a]),2,true)}</span></div>
 <svg role="img" aria-label="中证全指从 ${num(wa[a])} 点至 ${num(wa[b])} 点" viewBox="0 0 966 242" fill="#b5c9df" font-size="16">
-${lines}<path fill="none" stroke="#79d5ff" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="${d}"/><circle fill="#a4e7ff" cx="876" cy="${y(wa[b])}" r="5"/></svg><div class="chart-ends"><span>起点 ${num(wa[a])}</span><span>终点 ${num(wa[b])}</span></div>`
+${lines}<path fill="none" stroke="#79d5ff" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="${d}"/><circle fill="#a4e7ff" cx="876" cy="${y(wa[b])}" r="5"/></svg><div class="chart-ends"><span>起点 ${num(wa[a])}</span><span>终点 ${num(wa[b])}</span></div></div>`
 const path=from('index.html'),template=readFileSync(path,'utf8')
 const next=template.replace(/<div id="fallback-chart">[\s\S]*?(?=\s*<h2 id="timeline")/,block)
 if(!next.includes(block)) throw Error('Static snapshot placeholder was not found')

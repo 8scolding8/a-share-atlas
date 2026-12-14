@@ -35,3 +35,10 @@ test('Library and low-frequency studies have independent populations and cutoffs
   assert.equal(L.meta[id].lastV,src.v?.at(-1)??null,id)
  }
 })
+
+test('static price figure ends before the next research section',()=>{
+ const markup=read(new URL('../docs/index.html',import.meta.url),'utf8')
+ const block=markup.split('<div id="fallback-chart">')[1].split('<h2 id="timeline">')[0]
+ assert.ok(block.includes('class="chart-ends"'))
+ assert.equal(block.match(/<\/div>/g).length,1+block.match(/<div\b/g).length)
+})

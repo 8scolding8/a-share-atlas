@@ -42,12 +42,22 @@ export function day(d) {
 export const link=(to,label)=>`<a class="plainlink" href="#${to}">${label}${icon('right',14)}</a>`
 export const action=(id,name,glyph,more='')=>`<button type="button" class="sq" data-action="${id}" title="${name}" aria-label="${name}" ${more}>${icon(glyph)}</button>`
 const requests=new Map()
+async function readJSON(url,retry=true){
+  const options={cache:retry?'default':'reload'}
+  if(typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(25000)
+  const response=await fetch(url,options)
+  if(!response.ok)throw Error('HTTP '+response.status)
+  try{return await response.json()}
+  catch(error){
+    // A 200 response can still lose its body in transit. Never retry invalid JSON or change versions.
+    if(retry&&error instanceof TypeError)return readJSON(url,false)
+    throw error
+  }
+}
 export async function data(name) {
   if (!/^(market|events|evidence|library|oversold|manifest|lib\/(?:_base|(?:OS|MS)-\d\d))$/.test(name)) throw Error('无效数据文件')
   if (!requests.has(name)) requests.set(name,(async()=>{
-    const response=await fetch(new URL('./data/'+name+'.json',import.meta.url))
-    if (!response.ok) throw Error('HTTP '+response.status)
-    const d=await response.json()
+    const d=await readJSON(new URL('./data/'+name+'.json',import.meta.url))
     if (name==='market' && (d.date?.length!==4807 || d.date.at(-1)!=='2026-12-11' || ['wa','ew','tl','ml','c','trend','temp','ov','lv','rv','corr','conf','erp','ne','cf'].some(k=>d[k]?.length!==d.date.length))) throw Error('市场日历或快照版本不匹配')
     if (name==='library' && (d.asof!=='2026-12-11' || Object.keys(d.meta||{}).length!==153)) throw Error('指标库快照版本不匹配')
     if (name==='oversold' && (d.dates?.length!==5528 || d.dates.at(-1)!=='2026-12-11' || d.cfg?.x!==5)) throw Error('超跌数据不完整')
