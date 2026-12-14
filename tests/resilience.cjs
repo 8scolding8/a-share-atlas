@@ -80,6 +80,54 @@ async function checkLayers(p,route){
 ;(async()=>{
  browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})})
  await require('./binding.cjs')(browser,base,report)
+ for(const width of [1440,390])await run('date labels stay clear of the tracking line · '+width,async p=>{
+   for(const route of ['today?date=2007-03-07','timeline','oversold']){
+     await view(p,route)
+     const slider=p.locator('.plot-surface')
+     async function verify(key){
+       const check=await slider.evaluate(chart=>{
+         const cursor=chart.querySelector('.plot-cross')
+         const lines=[cursor,...cursor.querySelectorAll('span')].map(n=>n.getBoundingClientRect())
+         const labels=[...chart.querySelectorAll('svg text')]
+         const dates=labels.filter(t=>/^\d{2,4}\/\d{2}$/.test(t.textContent))
+         const axis=dates[0].getBoundingClientRect()
+         const overlaps=labels.filter(t=>{
+           const box=t.getBoundingClientRect()
+           return lines.some(l=>l.left>=box.left-.5&&l.left<=box.right+.5&&l.top<box.bottom&&l.bottom>box.top)
+         }).map(x=>x.textContent)
+         return {overlaps,dates:dates.length,shown:!cursor.hidden&&lines[0].height>50,
+           aligned:lines.every(l=>Math.abs(l.left-lines[0].left)<.5&&l.width>=1),
+           secondary:lines.filter(l=>l.top>=axis.bottom&&l.height>=8).length}
+       })
+       assert.ok(check.shown&&check.dates>=2,route+' not rendered')
+       assert.deepEqual(check.overlaps,[],route+' '+key)
+       assert.ok(check.aligned&&check.secondary,route+' misaligned or missing guide at '+key)
+       return check.secondary
+     }
+     for(const key of ['Home','End']){
+       await slider.press(key)
+       await verify(key)
+     }
+     await slider.press('Shift+ArrowLeft')
+     const idx=await slider.getAttribute('aria-valuenow')
+     const count=await verify('interior')
+     await p.locator('.layer-key').click()
+     await p.locator('[data-layer=ew][data-mode=sub]').check()
+     await p.locator('.layer-key').click()
+     assert.equal(await verify('add subplot'),count+1)
+     await slider.press('+')
+     await verify('zoom')
+     for(const w of [width===1440?1100:360,width]){
+       await p.setViewportSize({width:w,height:width===1440?900:844})
+       await p.waitForFunction(()=>{
+         const svg=document.querySelector('.plot-svg')
+         return svg.viewBox.baseVal.width===svg.parentElement.clientWidth
+       })
+       await verify('resize '+w)
+       assert.equal(await slider.getAttribute('aria-valuenow'),idx)
+     }
+   }
+ },{viewport:{width,height:width===1440?900:844},isMobile:width<600,hasTouch:width<600})
  await run('20-day trace, selected date and chart focus',async p=>{
    await view(p,'today')
    await p.locator('[data-action=trail]').click()

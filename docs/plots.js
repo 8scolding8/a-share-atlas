@@ -42,7 +42,7 @@ function toolbar(full,isOS) {
    </div>
    <div class="plot-meta"></div>
    <div class="plot-surface" role="slider" tabindex="0" aria-label="交易日读数，左右键逐日，按回车固定，按 Escape 解除" aria-valuemin="1">
-     <svg class="plot-svg" aria-hidden="true"></svg><div class="plot-cross" hidden><i></i></div><div class="float-read" hidden></div>
+     <svg class="plot-svg" aria-hidden="true"></svg><div class="plot-cross" hidden></div><div class="float-read" hidden></div>
    </div>
    <div class="plot-tail"><div class="plot-legend"></div><button type="button" data-action="details" class="quiet-link" aria-expanded="false">${icon('info',15)} 图例与操作</button></div>
    <div class="plot-help" hidden></div>
@@ -80,7 +80,7 @@ export function makeChart(root,source,options={}) {
   }
   function read(i,show=false) {
     if (!view) return
-    const {X,Y,W,H}=view
+    const {X,Y,W}=view
     const spot=M.wa[i], daily=ratio(spot,M.wa[i-1]), perf=ratio(spot,M.wa[a])
     $('.quote').innerHTML=`<b>${num(spot)}</b><span class="change ${daily>0?'rise':daily<0?'fall':''}">${pct(daily,2,true)} <small>当日</small></span>`
     const label=M.c[i]?cellNames[M.c[i]]:'状态暂无覆盖'
@@ -94,7 +94,6 @@ export function makeChart(root,source,options={}) {
     tooltip.hidden=!show
     if(!show)return
     cross.style.left=X(i)+'px'
-    cross.style.height=H+'px'
     cross.querySelector('i').hidden=!positive(spot)
     if(positive(spot)) cross.querySelector('i').style.top=Y(spot)+'px'
     tooltip.innerHTML=`<div><b>${M.date[i]}</b><span>${M.c[i]?'第 '+M.c[i]+' 格':'—'}</span></div>
@@ -178,9 +177,13 @@ export function makeChart(root,source,options={}) {
       content+=rect(bx,yy-11,badge,22,'#8edfff','rx="4"')
       content+=label(bx+badge/2,yy+4,num(M.wa[b]),'middle','#081622',small?11:12)
     }
+    // Break the guide at axis labels and subplot headings.
+    let guides='<i></i>'
+    const guide=(y,h)=>{guides+=`<span style="top:${y}px;height:${h}px"></span>`}
     let pos=H+34
     const lower=(key,title,v,min,max,c)=>{
       const h=small?51:62, from=pos+15, to=pos+h
+      guide(from,to-from)
       const f=t=>to-(t-min)/(max-min)*(to-from)
       content+=label(left,pos+8,title,'start','#a9bdd5',12)
       content+=line(left,to,right,to,'#26394c',1)+line(left,from,right,from,'#223449',1,'3 3')
@@ -200,6 +203,7 @@ export function makeChart(root,source,options={}) {
       } else if(key==='erp') lower(key,'股债性价比 · 0–100%',M.erp,0,1,'#bba2ff')
       else {
         const h=8
+        guide(pos,h)
         content+=rect(left,pos,width,h,'#1a2b40','rx="2"')
         strip(M[key],pos,h,palette[key])
         content+=label(W-2,pos+8,key==='ov'?'跨格':name,'end','#b5c5d7',11)
@@ -217,7 +221,9 @@ export function makeChart(root,source,options={}) {
     svg.setAttribute('height',pos)
     svg.innerHTML=content
     surface.setAttribute('aria-valuemin',a+1);surface.setAttribute('aria-valuemax',b+1)
-    view={X,Y,W,H:pos-4,left,right,width}
+    cross.style.height=bottom+'px'
+    cross.innerHTML=guides
+    view={X,Y,W,left,right,width}
     root.querySelectorAll('[data-range]').forEach(btn=>btn.setAttribute('aria-pressed',String(!custom&&btn.dataset.range===preference)))
     const erpDate=cutoff(M.date,M.erp)
     const erpOn=layer.over.has('erp')||layer.sub.has('erp')
