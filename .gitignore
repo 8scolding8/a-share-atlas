@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.log
+*.tmp
+.env*
+.review/
+.impeccable/
+docs/data/.gitkeep
+.codex/
+.DS_Store
