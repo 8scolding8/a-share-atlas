@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'none'">
+<meta name="theme-color" content="#080f1b">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>A股市场图谱 · 市场总览</title>
+<meta name="description" content="用趋势和温度定位 A 股市场状态。回看 4,807 个交易日，核验超跌分级、138 项独立指标与低频研究。公开快照截至 2026-12-11。">
+<link rel="icon" type="image/svg+xml" href="./r/3c0649c7f2172851/mark.svg">
+<link rel="preload" href="./r/3c0649c7f2172851/fonts/atlas-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./r/3c0649c7f2172851/fonts/plex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./r/3c0649c7f2172851/data/market.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="./r/3c0649c7f2172851/atlas.css">
+<link rel="stylesheet" href="./r/3c0649c7f2172851/plots.css">
+<link rel="stylesheet" href="./r/3c0649c7f2172851/study.css">
+<link rel="stylesheet" href="./r/3c0649c7f2172851/matrix.css">
+<link rel="stylesheet" href="./r/3c0649c7f2172851/library.css">
+<link rel="stylesheet" href="./r/3c0649c7f2172851/events.css">
+<script type="module" src="./r/3c0649c7f2172851/atlas.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast">
+ <div class="wrap mast-inner">
+  <a class="brand" href="#today" aria-label="A股市场图谱首页"><img alt="" width="34" height="34" src="./r/3c0649c7f2172851/mark.svg"><span>A股市场图谱</span></a>
+  <nav id="nav" aria-label="研究工作区">
+   <a href="#today" data-view="today">市场总览</a>
+   <a href="#timeline" data-view="timeline">历史复盘</a>
+   <a href="#oversold" data-view="oversold">超跌分级</a>
+   <a href="#lib" data-view="lib">指标库</a>
+   <a href="#lowfreq" data-view="lowfreq">低频研究</a>
+  </nav>
+  <div class="mast-tools">
+   <button class="search-open" type="button" data-action="search" aria-label="搜索指标"><span data-icon="search"></span><span class="desktop">搜索指标</span><kbd>/</kbd></button>
+   <a class="sq" href="#method" aria-label="方法与数据" title="方法与数据" data-icon="book"></a>
+   <button class="sq" data-action="help" type="button" aria-label="使用帮助" title="使用帮助（?）" data-icon="help"></button>
+  </div>
+ </div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+ <section class="fallback" id="today">
+  <h1>下行 · 高温 <span class="flag">未确认</span></h1>
+  <p>2026-12-11 收盘快照 · 第 9 格已持续 35 个交易日。当前趋势分 +0.137，温度分 0.749。走平候选已连续 2 天，换档需连续 5 天。</p>
+  <p>中证全指 4,974.1 点。RV 分位 92.4%，平均相关性分位 94.5%，均超过 90% 预警线。</p>
+  <div id="fallback-chart"><div class="section-line"><h2>中证全指 · 近一年</h2><span>2025-12-12 至 2026-12-11　−14.06%</span></div>
+<svg role="img" aria-label="中证全指从 5,787.9 点至 4,974.1 点" viewBox="0 0 966 242" fill="#b5c9df" font-size="16">
+<path d="M12 216H878" stroke="#284158" stroke-dasharray="4 5"/><text x="954" text-anchor="end" y="221">4,500</text><path d="M12 167.75H878" stroke="#284158" stroke-dasharray="4 5"/><text x="954" text-anchor="end" y="172.75">5,063</text><path d="M12 119.5H878" stroke="#284158" stroke-dasharray="4 5"/><text x="954" text-anchor="end" y="124.5">5,625</text><path d="M12 71.25H878" stroke="#284158" stroke-dasharray="4 5"/><text x="954" text-anchor="end" y="76.25">6,188</text><path d="M12 23H878" stroke="#284158" stroke-dasharray="4 5"/><text x="954" text-anchor="end" y="28">6,750</text><path fill="none" stroke="#79d5ff" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M12.00 105.53L15.59 108.64L19.17 115.79L22.76 108.25L26.34 110.18L29.93 106.42L33.51 101.44L37.10 101.79L40.68 97.31L44.27 94.32L47.85 92.63L51.44 94.10L55.02 93.42L58.61 94.27L62.19 84.25L65.78 76.04L69.36 75.10L72.95 74.85L76.53 68.66L80.12 59.40L83.70 65.77L87.29 64.14L90.87 65.05L94.46 66.15L98.04 63.97L101.63 67.12L105.21 64.15L108.80 61.76L112.38 56.73L115.97 60.33L119.55 59.56L123.14 58.90L126.72 59.90L130.31 65.10L133.89 79.76L137.48 68.71L141.06 66.28L144.65 72.23L148.23 73.47L151.82 63.39L155.40 63.03L158.99 63.94L162.57 61.61L166.16 67.82L169.74 62.00L173.33 56.41L176.91 55.28L180.50 53.15L184.08 55.11L187.67 71.20L191.25 75.05L194.84 69.42L198.42 65.68L202.01 70.23L205.59 61.93L209.18 60.48L212.76 63.34L216.35 68.40L219.93 68.71L223.52 77.02L227.10 72.80L230.69 83.97L234.27 90.26L237.86 111.06L241.44 100.74L245.03 91.74L248.61 99.18L252.20 94.01L255.78 93.75L259.37 100.86L262.95 91.91L266.54 99.31L270.12 105.22L273.71 102.53L277.29 82.20L280.88 85.61L284.46 79.60L288.05 78.43L291.63 71.77L295.22 74.12L298.80 66.79L302.39 65.54L305.98 61.58L309.56 61.78L313.15 56.70L316.73 61.33L320.32 64.07L323.90 61.91L327.49 66.17L331.07 59.16L334.66 57.97L338.24 47.40L341.83 41.59L345.41 41.67L349.00 32.99L352.58 35.38L356.17 28.41L359.75 39.91L363.34 46.05L366.92 46.40L370.51 42.21L374.09 42.29L377.68 55.73L381.26 46.21L384.85 39.31L388.43 41.67L392.02 49.27L395.60 46.12L399.19 55.70L402.77 59.79L406.36 55.72L409.94 53.37L413.53 55.74L417.11 62.27L420.70 77.11L424.28 65.49L427.87 72.44L431.45 75.26L435.04 70.50L438.62 54.72L442.21 51.20L445.79 46.41L449.38 44.50L452.96 33.81L456.55 45.85L460.13 41.77L463.72 37.05L467.30 52.94L470.89 49.31L474.47 40.02L478.06 39.02L481.64 55.05L485.23 52.64L488.81 57.23L492.40 66.23L495.98 73.86L499.57 61.22L503.15 68.88L506.74 87.20L510.32 77.11L513.91 80.84L517.49 91.06L521.08 115.49L524.66 118.33L528.25 101.60L531.83 105.28L535.42 103.11L539.00 114.16L542.59 103.82L546.17 117.47L549.76 113.73L553.34 123.24L556.93 114.68L560.51 117.13L564.10 107.38L567.68 97.46L571.27 96.22L574.85 89.19L578.44 86.52L582.02 90.20L585.61 85.27L589.20 89.62L592.78 88.11L596.37 77.67L599.95 78.97L603.54 100.51L607.12 97.41L610.71 95.73L614.29 102.90L617.88 101.67L621.46 98.71L625.05 90.86L628.63 92.91L632.22 89.97L635.80 92.56L639.39 99.27L642.97 98.72L646.56 101.91L650.14 96.50L653.73 96.37L657.31 96.00L660.90 100.05L664.48 107.15L668.07 107.76L671.65 111.03L675.24 104.69L678.82 106.34L682.41 99.17L685.99 94.03L689.58 93.90L693.16 96.11L696.75 105.51L700.33 119.05L703.92 117.34L707.50 117.51L711.09 125.08L714.67 124.19L718.26 130.99L721.84 130.98L725.43 138.39L729.01 148.86L732.60 148.29L736.18 148.05L739.77 146.81L743.35 148.79L746.94 159.90L750.52 151.35L754.11 154.75L757.69 164.67L761.28 157.89L764.86 167.06L768.45 177.19L772.03 170.15L775.62 174.38L779.20 160.53L782.79 154.94L786.37 163.21L789.96 162.85L793.54 159.29L797.13 155.34L800.71 161.05L804.30 168.11L807.88 176.62L811.47 179.12L815.05 179.90L818.64 183.63L822.22 194.96L825.81 189.13L829.39 189.16L832.98 200.83L836.56 201.16L840.15 177.24L843.73 165.28L847.32 169.71L850.90 166.84L854.49 166.78L858.07 177.79L861.66 181.42L865.24 173.52L868.83 176.36L872.41 172.43L876.00 175.33"/><circle fill="#a4e7ff" cx="876" cy="175.33275555555554" r="5"/></svg><div class="chart-ends"><span>起点 5,787.9</span><span>终点 4,974.1</span></div>
+  <h2 id="timeline">历史复盘</h2>
+  <p>2007-03-07 至 2026-12-11，共 4,807 个交易日。明确的跨格确认有 75 天，其中恐慌 63 天，过热 12 天。其余 71 个旧版辅助确认日仅作观察。</p>
+  <h2 id="oversold">一级预警</h2><p>28 个指标中，价格类 2 项进入 5% 尾部。进入 1% 尾部的有 0 项，三级门槛为至少 5 项。</p>
+  <h2 id="lib">指标库</h2><p>中证全指 · 20 日口径。138 项独立指标中有 23 项处于极端档，低端 13 项、高端 9 项、取值触发 1 项。</p>
+  <h2 id="lowfreq">低频研究</h2><p>独立观察截至 2026-12-03，32 项单信号和 13 项组合。多重检验校正后尚无显著结果。</p>
+  <h2 id="method">方法与数据</h2><p>趋势五项等权，温度按有效项等权。缺数据不补零。股债参照截至 2026-11-20。当前为静态摘要，交互功能需要 JavaScript 和同源数据文件。</p>
+  <a href="https://github.com/8scolding8/a-share-atlas">打开研究说明</a>
+ </section>
+</main>
+<footer class="wrap foot"><span>收盘快照 · 仅供研究，不构成投资建议</span><div><a href="#method">方法与数据</a><a href="https://github.com/8scolding8/a-share-atlas" rel="noopener noreferrer">项目仓库 <span data-icon="out"></span></a></div></footer>
+<dialog id="guide" aria-labelledby="guide-title"></dialog>
+<dialog id="finder" aria-labelledby="find-title"></dialog>
+<output class="toast" role="status" hidden></output>
+</body>
+</html>
