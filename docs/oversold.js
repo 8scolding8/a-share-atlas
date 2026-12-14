@@ -64,7 +64,7 @@ export async function mountOversold(root,params,M) {
     <p>${top?top+'进入 5% 尾部。':'各类均未进入 5% 尾部。'}进入 1% 尾部的有 <b>${tail}</b> 项。</p>
     <div class="ladder">${[['一级','任一类至少 2 项进入 5% 尾部',Math.max(...c),2],['二级','价格、广度、波动各有 1 项进入 5%',count,3],['三级','至少 5 项进入 1% 尾部',tail,5]].map(([k,desc,n,threshold])=>`<div class="${n>=threshold?'met':''}"><span>${k}</span><span>${desc}</span><b>${n} / ${threshold}</b></div>`).join('')}</div>`
     $('.category-overview').innerHTML=`<div class="cat-head"><span>参与类别</span><span>指标数量</span><span>进 5%</span><span>进 1%</span></div>
-      ${c.map((n,j)=>`<div class="cat-row"><span>${D.catName[D.cats[j]]}</span><span class="dot-row" aria-label="${roster[j].length} 项">${roster[j].map((_,k)=>`<i class="${k<n?'hit':''}"></i>`).join('')}<b>${roster[j].length}</b></span><b class="${n?'tail-hit':''}">${n}</b><b>${official.extCounts[j][i]}</b></div>`).join('')}
+      ${c.map((n,j)=>`<div class="cat-row"><span>${D.catName[D.cats[j]]}</span><span class="dot-row" role="img" aria-label="${roster[j].length} 项">${roster[j].map((_,k)=>`<i class="${k<n?'hit':''}"></i>`).join('')}<b>${roster[j].length}</b></span><b class="${n?'tail-hit':''}">${n}</b><b>${official.extCounts[j][i]}</b></div>`).join('')}
      <p class="desc">同日取满足的最高级别，不用综合分位和右侧确认。早期可用个数可能少于 28 项。</p>`
     $('.trial-desc').innerHTML=`<span>${D.dates[i]} · ${isTrial()?'试算':'现行'} <b>${levels[L.lv[i]]}</b></span><span>进入 ${pct(settings.ext,0)} 尾部 <b>${L.ne[i]}</b> 项</span>${isTrial()?`<span>现行对照 · ${levels[rating]}</span>`:''}`
     $('.trial-status').textContent=isTrial()?'试算中 · 不改变现行判定':'现行门槛'
